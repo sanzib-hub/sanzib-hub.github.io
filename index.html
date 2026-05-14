@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjib XP — Backend Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Boot screen -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-logo">
+      <div class="boot-windows-text">
+        <span class="boot-color-r">Sanjib</span><span class="boot-color-g">XP</span>
+      </div>
+      <div class="boot-edition">Backend Edition</div>
+      <div class="boot-bar">
+        <div class="boot-bar-fill"></div>
+      </div>
+      <div class="boot-copyright">Copyright © Sanjib Nirola</div>
+      <button id="boot-skip" class="boot-skip">Skip intro →</button>
+    </div>
+  </div>
+
+  <!-- Desktop -->
+  <div id="desktop" class="desktop hidden">
+    <!-- Quick-access recruiter shortcut -->
+    <button id="quick-resume" class="quick-resume" title="View clean resume (recruiter mode)">
+      📄 Quick Resume View
+    </button>
+
+    <!-- Desktop icons -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" data-window="my-computer">
+        <div class="icon-img">🖥️</div>
+        <div class="icon-label">My Computer</div>
+      </div>
+      <div class="desktop-icon" data-window="about">
+        <div class="icon-img">📝</div>
+        <div class="icon-label">About_Me.txt</div>
+      </div>
+      <div class="desktop-icon" data-window="resume">
+        <div class="icon-img">💼</div>
+        <div class="icon-label">Resume.doc</div>
+      </div>
+      <div class="desktop-icon" data-window="projects">
+        <div class="icon-img">📁</div>
+        <div class="icon-label">Projects</div>
+      </div>
+      <div class="desktop-icon" data-window="contact">
+        <div class="icon-img">📧</div>
+        <div class="icon-label">Outlook Express</div>
+      </div>
+      <div class="desktop-icon" data-window="browser">
+        <div class="icon-img">🌐</div>
+        <div class="icon-label">Internet Explorer</div>
+      </div>
+      <div class="desktop-icon" data-window="minesweeper">
+        <div class="icon-img">💣</div>
+        <div class="icon-label">Minesweeper</div>
+      </div>
+      <div class="desktop-icon" data-window="recycle">
+        <div class="icon-img">🗑️</div>
+        <div class="icon-label">Recycle Bin</div>
+      </div>
+    </div>
+
+    <!-- Start menu (hidden by default) -->
+    <div id="start-menu" class="start-menu hidden">
+      <div class="start-menu-header">
+        <div class="start-avatar">👤</div>
+        <div class="start-username">Sanjib Nirola</div>
+      </div>
+      <div class="start-menu-body">
+        <div class="start-column start-column-left">
+          <div class="start-item" data-window="about"><span>📝</span> About Me</div>
+          <div class="start-item" data-window="resume"><span>💼</span> Resume</div>
+          <div class="start-item" data-window="projects"><span>📁</span> Projects</div>
+          <div class="start-item" data-window="my-computer"><span>🖥️</span> My Computer</div>
+          <div class="start-divider"></div>
+          <div class="start-item" data-window="contact"><span>📧</span> Contact</div>
+          <div class="start-item" data-window="browser"><span>🌐</span> Internet Explorer</div>
+          <div class="start-item" data-window="minesweeper"><span>💣</span> Minesweeper</div>
+        </div>
+        <div class="start-column start-column-right">
+          <div class="start-item start-item-right" data-link="github"><span>🐙</span> GitHub</div>
+          <div class="start-item start-item-right" data-link="linkedin"><span>💼</span> LinkedIn</div>
+          <div class="start-item start-item-right" data-link="email"><span>✉️</span> Email Me</div>
+          <div class="start-divider"></div>
+          <div class="start-item start-item-right" data-window="resume"><span>📄</span> Download Resume</div>
+          <div class="start-item start-item-right" data-window="help"><span>❓</span> Help</div>
+        </div>
+      </div>
+      <div class="start-menu-footer">
+        <div class="start-footer-btn" id="log-off">🔒 Log Off</div>
+        <div class="start-footer-btn" id="shut-down">⏻ Shut Down</div>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar" class="taskbar">
+      <button id="start-button" class="start-button">
+        <span class="start-flag">⊞</span>
+        <span class="start-label">start</span>
+      </button>
+      <div id="taskbar-windows" class="taskbar-windows"></div>
+      <div class="taskbar-tray">
+        <span class="tray-icon" title="Volume">🔊</span>
+        <span class="tray-icon" title="Network">📶</span>
+        <span id="taskbar-clock" class="taskbar-clock">12:00 PM</span>
+      </div>
+    </div>
+
+    <!-- Sticky notes (skills) -->
+    <div class="sticky-note sticky-stack" data-sticky>
+      <div class="sticky-tape"></div>
+      <div class="sticky-title">// stack</div>
+      <ul class="sticky-list">
+        <li>Node.js</li>
+        <li>TypeScript</li>
+        <li>NestJS</li>
+        <li>Go</li>
+        <li>PostgreSQL</li>
+      </ul>
+    </div>
+    <div class="sticky-note sticky-infra" data-sticky>
+      <div class="sticky-tape"></div>
+      <div class="sticky-title">// infra</div>
+      <ul class="sticky-list">
+        <li>GCP · Cloud Run</li>
+        <li>VPC + Cloud NAT</li>
+        <li>Cloud SQL</li>
+        <li>Docker · K8s</li>
+      </ul>
+    </div>
+
+    <!-- Windows are dynamically rendered here -->
+    <div id="windows-layer" class="windows-layer"></div>
+
+    <!-- Shut down overlay (hidden by default) -->
+    <div id="shutdown-overlay" class="shutdown-overlay hidden">
+      <div class="shutdown-text">It is now safe to turn off your computer.</div>
+      <button class="shutdown-restart" id="shutdown-restart">Restart</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
